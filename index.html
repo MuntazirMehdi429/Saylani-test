@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HiringMine - AI Interview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+#helo{
+    width: 150px;
+}
+        :root {
+            /* Dark theme variables */
+            --bg-primary: #060613;
+            --bg-navbar: rgba(6, 6, 19, 0.8);
+            --bg-navbar-border: rgba(255, 255, 255, 0.06);
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1b5;
+            --text-nav: #c8c8d8;
+            --text-nav-hover: #ffffff;
+            --accent-gradient-1: #6366f1;
+            --accent-gradient-2: #a855f7;
+            --btn-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --btn-hover-gradient: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+            --theme-toggle-bg: rgba(255, 255, 255, 0.08);
+            --theme-toggle-border: rgba(255, 255, 255, 0.1);
+            --theme-icon-color: #fbbf24;
+            --mobile-menu-bg: rgba(6, 6, 19, 0.98);
+            --dropdown-bg: rgba(15, 15, 35, 0.95);
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+
+        html.light {
+            --bg-primary: #f8f9fc;
+            --bg-navbar: rgba(248, 249, 252, 0.85);
+            --bg-navbar-border: rgba(0, 0, 0, 0.08);
+            --text-primary: #1a1a2e;
+            --text-secondary: #6b7280;
+            --text-nav: #4b5563;
+            --text-nav-hover: #1a1a2e;
+            --theme-toggle-bg: rgba(0, 0, 0, 0.05);
+            --theme-toggle-border: rgba(0, 0, 0, 0.1);
+            --theme-icon-color: #f59e0b;
+            --mobile-menu-bg: rgba(248, 249, 252, 0.98);
+            --dropdown-bg: rgba(255, 255, 255, 0.95);
+            --shadow-color: rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 24px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background-color: var(--bg-navbar);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--bg-navbar-border);
+            box-shadow: 0 4px 30px var(--shadow-color);
+        }
+
+        .navbar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--btn-gradient);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+            border-radius: inherit;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            transition: color 0.4s ease;
+        }
+
+        .logo-text span {
+            background: var(--btn-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Nav Links */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-link {
+            padding: 8px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-nav);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.25s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            color: var(--text-nav-hover);
+            background: var(--theme-toggle-bg);
+        }
+
+        .nav-link.active {
+            color: var(--text-primary);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 2px;
+            background: var(--btn-gradient);
+            border-radius: 2px;
+        }
+
+        /* Badge on nav link */
+        .nav-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 7px;
+            font-size: 10px;
+            font-weight: 700;
+            color: white;
+            background: var(--btn-gradient);
+            border-radius: 6px;
+            margin-left: 5px;
+            letter-spacing: 0.5px;
+            vertical-align: middle;
+            line-height: 1.4;
+        }
+
+        /* Right Section */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: 1px solid var(--theme-toggle-border);
+            background: var(--theme-toggle-bg);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent-gradient-1);
+            background: rgba(99, 102, 241, 0.1);
+            transform: scale(1.05);
+        }
+
+        .theme-toggle:active {
+            transform: scale(0.95);
+        }
+
+        .theme-toggle .icon {
+            position: absolute;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .theme-toggle .sun-icon {
+            color: var(--theme-icon-color);
+            font-size: 16px;
+            opacity: 0;
+            transform: rotate(-90deg) scale(0);
+        }
+
+        .theme-toggle .moon-icon {
+            color: #a5b4fc;
+            font-size: 15px;
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+        }
+
+        html.light .theme-toggle .sun-icon {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+        }
+
+        html.light .theme-toggle .moon-icon {
+            opacity: 0;
+            transform: rotate(90deg) scale(0);
+        }
+
+        /* CTA Button */
+        .btn-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffffff;
+            background: var(--btn-gradient);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-cta:hover {
+            background: var(--btn-hover-gradient);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-cta:hover::before {
+            opacity: 1;
+        }
+
+        .btn-cta:active {
+            transform: translateY(0);
+        }
+
+        .btn-cta i {
+            font-size: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-cta:hover i {
+            transform: translateX(2px);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: 1px solid var(--theme-toggle-border);
+            background: var(--theme-toggle-bg);
+            cursor: pointer;
+            gap: 5px;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .hamburger:hover {
+            background: var(--theme-toggle-bg);
+            border-color: var(--accent-gradient-1);
+        }
+
+        .hamburger span {
+            display: block;
+            width: 18px;
+            height: 2px;
+            background: var(--text-nav);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 72px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--mobile-menu-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 999;
+            padding: 24px;
+            flex-direction: column;
+            gap: 4px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu .nav-link {
+            padding: 14px 16px;
+            font-size: 16px;
+            border-radius: 12px;
+        }
+
+        .mobile-menu .mobile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--bg-navbar-border);
+        }
+
+        .mobile-menu .btn-cta {
+            justify-content: center;
+            padding: 14px 24px;
+            font-size: 16px;
+            border-radius: 14px;
+        }
+
+        .mobile-theme-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: var(--theme-toggle-bg);
+        }
+
+        .mobile-theme-label {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-nav);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mobile-theme-label i {
+            font-size: 16px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .btn-cta.desktop-only {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-inner {
+                height: 64px;
+            }
+
+            .navbar {
+                padding: 0 16px;
+            }
+
+            .logo-text {
+                font-size: 18px;
+            }
+
+            .logo-icon {
+                width: 32px;
+                height: 32px;
+                border-radius: 8px;
+            }
+        }
+
+        /* Demo page content to show scroll effect */
+        .demo-content {
+            padding-top: 72px;
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 600px;
+            background: radial-gradient(ellipse, rgba(99, 102, 241, 0.12) 0%, rgba(168, 85, 247, 0.06) 40%, transparent 70%);
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        html.light .hero-glow {
+            background: radial-gradient(ellipse, rgba(99, 102, 241, 0.08) 0%, rgba(168, 85, 247, 0.04) 40%, transparent 70%);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px 6px 8px;
+            border-radius: 100px;
+            border: 1px solid var(--theme-toggle-border);
+            background: var(--theme-toggle-bg);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            transition: all 0.4s ease;
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.3); }
+        }
+
+        .hero-title {
+            font-size: clamp(36px, 6vw, 64px);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+            transition: color 0.4s ease;
+        }
+
+        .hero-title .gradient-text {
+            background: var(--btn-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(16px, 2vw, 18px);
+            color: var(--text-secondary);
+            max-width: 560px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+            transition: color 0.4s ease;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            position: relative;
+            z-index: 1;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-nav);
+            background: var(--theme-toggle-bg);
+            border: 1px solid var(--theme-toggle-border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            color: var(--text-primary);
+            border-color: var(--accent-gradient-1);
+            background: rgba(99, 102, 241, 0.08);
+        }
+
+        .scroll-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 18px;
+            transition: color 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-inner">
+            <!-- Logo -->
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                    </svg>
+                </div>
+               <img src="./Hiring Mine Logo-453a72d3.png" alt="" id="helo">
+            </a>
+
+            <!-- Center Nav Links -->
+
+            <div class="nav-links">
+                <a href="#" class="nav-link active">About us</a>
+                <a href="#" class="nav-link">People</a>
+                <a href="#" class="nav-link">Login</a>
+                <a href="#" class="nav-link">Jobs <span class="nav-badge">NEW</span></a>
+                <a href="#" class="nav-link">Login</a>
+            </div>
+
+            <!-- Right Section -->
+            <div class="nav-right">
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fa-solid fa-sun icon sun-icon"></i>
+                    <i class="fa-solid fa-moon icon moon-icon"></i>
+                </button>
+
+                <!-- CTA Button (Desktop) -->
+                <a href="#" class="btn-cta desktop-only">
+                    Get Started <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+                <!-- Hamburger (Mobile) -->
+                <button class="hamburger" id="hamburger" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#" class="nav-link active">AI Interview</a>
+        <a href="#" class="nav-link">Features</a>
+        <a href="#" class="nav-link">How it Works</a>
+        <a href="#" class="nav-link">Pricing <span class="nav-badge">NEW</span></a>
+        <div class="mobile-actions">
+            <div class="mobile-theme-row">
+                <span class="mobile-theme-label">
+                    <i class="fa-solid fa-circle-half-stroke"></i>
+                    Appearance
+                </span>
+                <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle theme">
+                    <i class="fa-solid fa-sun icon sun-icon"></i>
+                    <i class="fa-solid fa-moon icon moon-icon"></i>
+                </button>
+            </div>
+            <a href="#" class="btn-cta">
+                Get Started <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Demo Page Content (to show scroll behavior) -->
+    <div class="demo-content">
+        <section class="hero-section">
+            <div class="hero-glow"></div>
+            <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+              
+            </div>
+            <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterviewAI — Ace Every Interview with AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes slide-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        .animate-float-delay { animation: float 4s ease-in-out 1s infinite; }
+        .animate-slide-up { animation: slide-up 0.8s ease-out forwards; }
+        .animate-fade-in { animation: fade-in 1s ease-out forwards; }
+        .gradient-text {
+            background: linear-gradient(135deg, #2563eb, #7c3aed, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        .feature-icon { transition: transform 0.3s ease; }
+        .mesh-bg {
+            background-image: 
+                radial-gradient(at 40% 20%, rgba(168, 27, 179, 0.15) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, rgba(168, 27, 179, 0.12) 0px, transparent 50%),
+                radial-gradient(at 0% 50%, rgba(168, 27, 179, 0.1) 0px, transparent 50%),
+                radial-gradient(at 80% 50%, rgba(168, 27, 179, 0.08) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(168, 27, 179, 0.12) 0px, transparent 50%);
+        }
+        .scroll-hidden { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .scroll-visible { opacity: 1; transform: translateY(0); }
+        html { scroll-behavior: smooth; }
+        .toast {
+            transform: translateX(120%);
+            transition: transform 0.4s ease;
+        }
+        .toast.show { transform: translateX(0); }
+    </style>
+</head>
+<body class="font-sans text-slate-900 bg-white overflow-x-hidden">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed top-6 right-6 z-[100] bg-white border border-slate-200 rounded-xl shadow-2xl p-4 flex items-center gap-3 max-w-sm">
+        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+            <i data-lucide="check-circle" class="w-5 h-5 text-green-600"></i>
+        </div>
+        <div>
+            <p class="font-semibold text-sm text-slate-900" id="toast-title">Success!</p>
+            <p class="text-xs text-slate-500" id="toast-msg">Action completed.</p>
+        </div>
+        <button onclick="hideToast()" class="ml-2 text-slate-400 hover:text-slate-600">
+            <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center mesh-bg pt-10">
+        <!-- Decorative elements -->
+        <div class="absolute top-32 left-10 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-3xl"></div>
+
+        <!-- Grid pattern -->
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; viewBox=&quot;0 0 60 60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cg fill=&quot;none&quot; fill-rule=&quot;evenodd&quot;%3E%3Cg fill=&quot;%23000&quot; fill-opacity=&quot;1&quot;%3E%3Cpath d=&quot;M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z&quot;/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"></div>
+
+        <div class="relative px-6 py-24 w-full">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Left Content -->
+                <div class="space-y-8">
+                    <!-- Badge -->
+                    <div class="animate-slide-up inline-flex items-center gap-2 bg-blue-50 border border-blue-100 rounded-full px-4 py-1.5" style="animation-delay: 0.1s;">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                        </span>
+                        <span class="text-xs font-semibold text-blue-700 uppercase tracking-wider">AI-Powered Interviews</span>
+                    </div>
+
+                    <!-- Heading -->
+                    <h1 class="animate-slide-up text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.1] tracking-tight" style="animation-delay: 0.2s;">
+                        Practice with
+                        <span class="gradient-text font-serif italic"> AI</span><br>
+                        Interviewers.<br>
+                        <span class="text-slate-400">Land Your Dream Job.</span>
+                    </h1>
+
+                    <!-- Subheading -->
+                    <p class="animate-slide-up text-lg text-slate-500 leading-relaxed max-w-lg" style="animation-delay: 0.3s;">
+                        Get realistic mock interviews, instant AI feedback, and personalized improvement plans. Join 50,000+ professionals who aced their interviews.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="animate-slide-up flex flex-col sm:flex-row gap-4" style="animation-delay: 0.4s;">
+                        <button onclick="showToast('Interview Started!', 'Launching your first AI mock interview...')" class="group inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-4 rounded-2xl transition-all shadow-xl shadow-blue-600/25 hover:shadow-blue-600/40 hover:-translate-y-0.5">
+                            Start Free Interview
+                            <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        <button onclick="document.getElementById('demo-modal').classList.remove('hidden')" class="group inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-slate-700 font-semibold px-8 py-4 rounded-2xl border border-slate-200 transition-all hover:-translate-y-0.5 shadow-sm">
+                            <i data-lucide="play-circle" class="w-5 h-5 text-blue-600"></i>
+                            Watch Demo
+                        </button>
+                    </div>
+
+                    <!-- Social Proof -->
+                    <div class="animate-slide-up flex items-center gap-4 pt-2" style="animation-delay: 0.5s;">
+                        <div class="flex -space-x-3">
+                            <img src="https://picsum.photos/seed/user1face/40/40.jpg" class="w-10 h-10 rounded-full border-2 border-white object-cover" alt="User">
+                            <img src="https://picsum.photos/seed/user2face/40/40.jpg" class="w-10 h-10 rounded-full border-2 border-white object-cover" alt="User">
+                            <img src="https://picsum.photos/seed/user3face/40/40.jpg" class="w-10 h-10 rounded-full border-2 border-white object-cover" alt="User">
+                            <img src="https://picsum.photos/seed/user4face/40/40.jpg" class="w-10 h-10 rounded-full border-2 border-white object-cover" alt="User">
+                            <div class="w-10 h-10 rounded-full border-2 border-white bg-blue-600 flex items-center justify-center text-white text-xs font-bold">+5K</div>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-0.5">4.9/5 from 5,000+ reviews</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Mock Interview Preview -->
+                <div class="animate-slide-up relative" style="animation-delay: 0.4s;">
+                    <div class="relative">
+                        <!-- Main card -->
+                        <div class="bg-slate-900 rounded-3xl p-6 shadow-2xl">
+                            <!-- Header -->
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center gap-3">
+                                    <div class="relative">
+                                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center">
+                                            <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+                                        </div>
+                                        <div class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-slate-900"></div>
+                                    </div>
+                                    <div>
+                                        <p class="text-white text-sm font-medium">AI Interviewer</p>
+                                        <p class="text-slate-400 text-xs">Senior Engineering Manager</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="flex items-center gap-1 bg-red-500/20 text-red-400 text-xs font-medium px-3 py-1 rounded-full">
+                                        <span class="w-1.5 h-1.5 bg-red-400 rounded-full animate-pulse"></span>
+                                        LIVE
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Chat area -->
+                            <div class="space-y-4 mb-6 min-h-[240px]">
+                                <!-- AI message -->
+                                <div class="flex gap-3">
+                                    <div class="w-8 h-8 bg-blue-600/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                        <i data-lucide="bot" class="w-4 h-4 text-blue-400"></i>
+                                    </div>
+                                    <div class="bg-slate-800 rounded-2xl rounded-tl-sm px-4 py-3 max-w-[85%]">
+                                        <p class="text-slate-200 text-sm leading-relaxed">Tell me about a time you led a technically challenging project. What was your approach?</p>
+                                    </div>
+                                </div>
+
+                                <!-- User message -->
+                                <div class="flex gap-3 justify-end">
+                                    <div class="bg-blue-600 rounded-2xl rounded-tr-sm px-4 py-3 max-w-[85%]">
+                                        <p class="text-white text-sm leading-relaxed">In my previous role, I led the migration of our monolithic backend to microservices...</p>
+                                    </div>
+                                </div>
+
+                                <!-- AI feedback -->
+                                <div class="flex gap-3">
+                                    <div class="w-8 h-8 bg-green-600/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                        <i data-lucide="sparkles" class="w-4 h-4 text-green-400"></i>
+                                    </div>
+                                    <div class="bg-slate-800 rounded-2xl rounded-tl-sm px-4 py-3 max-w-[85%] border border-green-500/20">
+                                        <p class="text-green-400 text-xs font-semibold mb-1">✨ AI Feedback</p>
+                                        <p class="text-slate-300 text-sm leading-relaxed">Great use of STAR method! Consider adding specific metrics about performance improvement.</p>
+                                        <div class="flex gap-2 mt-3">
+                                            <span class="bg-green-500/20 text-green-400 text-xs px-2.5 py-1 rounded-full font-medium">Structure: 9/10</span>
+                                            <span class="bg-yellow-500/20 text-yellow-400 text-xs px-2.5 py-1 rounded-full font-medium">Detail: 7/10</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Input area -->
+                            <div class="flex items-center gap-3 bg-slate-800 rounded-xl px-4 py-3 border border-slate-700">
+                                <i data-lucide="mic" class="w-5 h-5 text-slate-400 cursor-pointer hover:text-blue-400 transition-colors" id="mic-btn" onclick="toggleMic()"></i>
+                                <div class="flex-1 text-slate-500 text-sm">Type or speak your answer...</div>
+                                <i data-lucide="send" class="w-5 h-5 text-blue-500 cursor-pointer hover:text-blue-400 transition-colors"></i>
+                            </div>
+                        </div>
+
+                        <!-- Floating cards -->
+                        <div class="absolute -top-4 -right-4 bg-white rounded-2xl shadow-xl p-4 animate-float border border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
+                                    <i data-lucide="trending-up" class="w-5 h-5 text-green-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500">Interview Score</p>
+                                    <p class="text-lg font-bold text-slate-900">87%</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl p-4 animate-float-delay border border-slate-100">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
+                                    <i data-lucide="target" class="w-5 h-5 text-purple-600"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500">Readiness Level</p>
+                                    <p class="text-lg font-bold text-green-600">High</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOGOS BAR -->
+    <section class="border-y border-slate-100 bg-slate-50/50">
+        <div class="px-6 py-10">
+            <p class="text-center text-xs font-semibold text-slate-400 uppercase tracking-widest mb-8">Trusted by professionals from top companies</p>
+            <div class="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 opacity-40">
+                <div class="flex items-center gap-2 text-slate-900"><i data-lucide="building-2" class="w-6 h-6"></i><span class="text-lg font-semibold">Google</span></div>
+                <div class="flex items-center gap-2 text-slate-900"><i data-lucide="building-2" class="w-6 h-6"></i><span class="text-lg font-semibold">Microsoft</span></div>
+                <div class="flex items-center gap-2 text-slate-900"><i data-lucide="building-2" class="w-6 h-6"></i><span class="text-lg font-semibold">Amazon</span></div>
+                <div class="flex items-center gap-2 text-slate-900"><i data-lucide="building-2" class="w-6 h-6"></i><span class="text-lg font-semibold">Meta</span></div>
+                <div class="flex items-center gap-2 text-slate-900"><i data-lucide="building-2" class="w-6 h-6"></i><span class="text-lg font-semibold">Apple</span></div>
+                <div class="flex items-center gap-2 text-slate-900"><i data-lucide="building-2" class="w-6 h-6"></i><span class="text-lg font-semibold">Netflix</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 scroll-hidden" id="stats-section">
+                <div class="text-center">
+                    <p class="text-3xl md:text-4xl font-bold text-slate-900" data-count="50000">0</p>
+                    <p class="text-sm text-slate-500 mt-2">Mock Interviews Done</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-3xl md:text-4xl font-bold text-slate-900"><span data-count="94">0</span>%</p>
+                    <p class="text-sm text-slate-500 mt-2">Success Rate</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-3xl md:text-4xl font-bold text-slate-900"><span data-count="200">0</span>+</p>
+                    <p class="text-sm text-slate-500 mt-2">Question Types</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-3xl md:text-4xl font-bold text-slate-900"><span data-count="4">0</span>.9★</p>
+                    <p class="text-sm text-slate-500 mt-2">User Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="features" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-16 scroll-hidden">
+                <span class="inline-block text-xs font-bold text-blue-600 uppercase tracking-widest mb-4">Features</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">Everything you need to <span class="font-serif italic">ace your interview</span></h2>
+                <p class="text-slate-500 leading-relaxed">Our AI platform simulates real interview experiences with personalized feedback tailored to your target role and company.</p>
+            </div>
+
+            <!-- Feature Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 scroll-hidden">
+                <!-- Feature 1 -->
+                <div class="feature-card group bg-white rounded-2xl p-8 border border-slate-100 hover:border-blue-200 hover:shadow-xl transition-all duration-300 cursor-default">
+                    <div class="feature-icon w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="message-circle" class="w-7 h-7 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">Realistic AI Conversations</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Our AI adapts in real-time, asking follow-up questions just like a real interviewer would.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card group bg-white rounded-2xl p-8 border border-slate-100 hover:border-blue-200 hover:shadow-xl transition-all duration-300 cursor-default">
+                    <div class="feature-icon w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="sparkles" class="w-7 h-7 text-green-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">Instant AI Feedback</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Get detailed feedback on content, structure, tone, and delivery within seconds of answering.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card group bg-white rounded-2xl p-8 border border-slate-100 hover:border-blue-200 hover:shadow-xl transition-all duration-300 cursor-default">
+                    <div class="feature-icon w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="bar-chart-3" class="w-7 h-7 text-purple-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">Performance Analytics</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Track your progress with detailed scores, charts, and improvement trends over time.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card group bg-white rounded-2xl p-8 border border-slate-100 hover:border-blue-200 hover:shadow-xl transition-all duration-300 cursor-default">
+                    <div class="feature-icon w-14 h-14 bg-orange-50 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="building" class="w-7 h-7 text-orange-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">Company-Specific Prep</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Practice with questions tailored to specific companies and their interview processes.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card group bg-white rounded-2xl p-8 border border-slate-100 hover:border-blue-200 hover:shadow-xl transition-all duration-300 cursor-default">
+                    <div class="feature-icon w-14 h-14 bg-pink-50 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="mic" class="w-7 h-7 text-pink-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">Voice & Video Mode</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Practice with voice or video to improve your verbal communication and body language.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-card group bg-white rounded-2xl p-8 border border-slate-100 hover:border-blue-200 hover:shadow-xl transition-all duration-300 cursor-default">
+                    <div class="feature-icon w-14 h-14 bg-cyan-50 rounded-2xl flex items-center justify-center mb-6">
+                        <i data-lucide="book-open" class="w-7 h-7 text-cyan-600"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-3">Curated Question Bank</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Access 200+ carefully curated behavioral, technical, and situational interview questions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 scroll-hidden">
+                <span class="inline-block text-xs font-bold text-blue-600 uppercase tracking-widest mb-4">How It Works</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">Three steps to <span class="font-serif italic">interview confidence</span></h2>
+                <p class="text-slate-500 leading-relaxed">Get started in under 2 minutes. No setup, no downloads — just pure interview practice.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 relative scroll-hidden">
+                <!-- Connecting line -->
+                <div class="hidden md:block absolute top-20 left-[20%] right-[20%] h-0.5 bg-gradient-to-r from-blue-200 via-purple-200 to-blue-200"></div>
+
+                <!-- Step 1 -->
+                <div class="relative text-center">
+                    <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-blue-600/30 relative z-10">
+                        <span class="text-white text-xl font-bold">1</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Choose Your Interview</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed max-w-xs mx-auto">Select your target role, company, and interview type. Our AI customizes everything for you.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative text-center">
+                    <div class="w-16 h-16 bg-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-purple-600/30 relative z-10">
+                        <span class="text-white text-xl font-bold">2</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Practice with AI</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed max-w-xs mx-auto">Have a realistic conversation with our AI interviewer. Answer naturally via text, voice, or video.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative text-center">
+                    <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-blue-600/30 relative z-10">
+                        <span class="text-white text-xl font-bold">3</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Review & Improve</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed max-w-xs mx-auto">Get instant scores, detailed feedback, and a personalized study plan to improve weak areas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERVIEW TYPES -->
+    <section class="py-24 bg-slate-900 text-white relative overflow-hidden">
+        <!-- Decorative -->
+        <div class="absolute top-0 left-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2"></div>
+
+        <div class="relative max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 scroll-hidden">
+                <span class="inline-block text-xs font-bold text-blue-400 uppercase tracking-widest mb-4">Reviews</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">Loved by Job Seekers Worldwide <span class="font-serif italic text-blue-400">interview</span></h2>
+                <p class="text-slate-400 leading-relaxed">See how our AI interview practice has helped candidates land jobs at top companies.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 scroll-hidden">
+                <div class="glass-card rounded-2xl p-6 hover:bg-white/12 transition-all cursor-pointer group">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="users" class="w-6 h-6 text-blue-400"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">Sarah Ali</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Leran alot from got ghlp from it really appreciate the website of Muntazir Mehdi.</p>
+                    <p class="text-blue-400 text-xs font-semibold mt-3">120+ Questions →</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 hover:bg-white/12 transition-all cursor-pointer group">
+                    <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="code-2" class="w-6 h-6 text-green-400"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">Tariq</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Leran alot from got ghlp from it really appreciate the website of Muntazir Mehdi.</p>
+                    <p class="text-green-400 text-xs font-semibold mt-3">150+ Questions →</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 hover:bg-white/12 transition-all cursor-pointer group">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="briefcase" class="w-6 h-6 text-purple-400"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">Cassy</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Leran alot from got ghlp from it really appreciate the website of Muntazir Mehdi.</p>
+                    <p class="text-purple-400 text-xs font-semibold mt-3">80+ Questions →</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 hover:bg-white/12 transition-all cursor-pointer group">
+                    <div class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="globe" class="w-6 h-6 text-orange-400"></i>
+                    </div>
+                    <h3 class="font-semibold mb-2">HR / Mustafa</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">Leran alot from got ghlp from it really appreciate the website of Muntazir Mehdi.</p>
+                    <p class="text-orange-400 text-xs font-semibold mt-3">60+ Questions →</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 scroll-hidden">
+                <span class="inline-block text-xs font-bold text-blue-600 uppercase tracking-widest mb-4">Testimonials</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">Loved by <span class="font-serif italic">thousands</span> of professionals</h2>
+                <p class="text-slate-500 leading-relaxed">Real stories from real people who landed their dream jobs after practicing with InterviewAI.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 scroll-hidden">
+                <!-- Testimonial 1 -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-100 hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">"I practiced for 2 weeks with InterviewAI and landed a Senior PM role at Google. The AI feedback on my STAR answers was incredibly precise. Best investment I've made."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/testimonial1person/48/48.jpg" class="w-12 h-12 rounded-full object-cover" alt="Sarah">
+                        <div>
+                            <p class="font-semibold text-sm">Sarah Chen</p>
+                            <p class="text-xs text-slate-500">Senior PM at Google</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-100 hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">"As a career switcher, I was terrified of interviews. InterviewAI gave me the confidence I needed. The company-specific questions for Meta were spot on!"</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/testimonial2person/48/48.jpg" class="w-12 h-12 rounded-full object-cover" alt="James">
+                        <div>
+                            <p class="font-semibold text-sm">James Rodriguez</p>
+                            <p class="text-xs text-slate-500">SWE at Meta</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-100 hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-yellow-400 text-yellow-400"></i>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">"The performance analytics helped me identify I was rambling. After 5 sessions, I became concise and confident. Got 3 offers in 2 weeks!"</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://picsum.photos/seed/testimonial3person/48/48.jpg" class="w-12 h-12 rounded-full object-cover" alt="Priya">
+                        <div>
+                            <p class="font-semibold text-sm">Priya Sharma</p>
+                            <p class="text-xs text-slate-500">Data Scientist at Amazon</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 scroll-hidden">
+                <span class="inline-block text-xs font-bold text-blue-600 uppercase tracking-widest mb-4">Pricing</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">Simple, <span class="font-serif italic">transparent</span> pricing</h2>
+                <p class="text-slate-500 leading-relaxed">Start free, upgrade when you're ready. No hidden fees, cancel anytime.</p>
+            </div>
+
+            <!-- Toggle -->
+            <div class="flex items-center justify-center gap-4 mb-12 scroll-hidden">
+                <span class="text-sm font-medium text-slate-700" id="monthly-label">Monthly</span>
+                <button id="pricing-toggle" class="relative w-14 h-7 bg-blue-600 rounded-full transition-colors" onclick="togglePricing()">
+                    <div id="toggle-dot" class="absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full shadow transition-transform"></div>
+                </button>
+                <span class="text-sm font-medium text-slate-400" id="yearly-label">Yearly <span class="text-green-600 font-semibold">(-30%)</span></span>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto scroll-hidden">
+                <!-- Free -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-200 hover:shadow-lg transition-all">
+                    <h3 class="text-lg font-semibold mb-2">Free</h3>
+                    <p class="text-slate-500 text-sm mb-6">Get a taste of AI interviews</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">$0</span>
+                        <span class="text-slate-500 text-sm">/forever</span>
+                    </div>
+                    <button onclick="showToast('Free Plan Activated!', 'Start practicing now.')" class="w-full py-3 rounded-xl border border-slate-200 font-medium text-slate-700 hover:bg-slate-50 transition-colors mb-8">
+                        Get Started Free
+                    </button>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i>3 mock interviews</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i>Basic AI feedback</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i>Behavioral questions</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-400"><i data-lucide="x" class="w-4 h-4 flex-shrink-0"></i>Performance analytics</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-400"><i data-lucide="x" class="w-4 h-4 flex-shrink-0"></i>Voice & video mode</li>
+                    </ul>
+                </div>
+
+                <!-- Pro - Featured -->
+                <div class="relative bg-blue-600 rounded-2xl p-8 text-white shadow-xl shadow-blue-600/30 scale-[1.02]">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-yellow-400 text-yellow-900 text-xs font-bold px-4 py-1 rounded-full">MOST POPULAR</div>
+                    <h3 class="text-lg font-semibold mb-2">Pro</h3>
+                    <p class="text-blue-200 text-sm mb-6">For serious job seekers</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold price-monthly">$19</span>
+                        <span class="text-4xl font-bold price-yearly hidden">$13</span>
+                        <span class="text-blue-200 text-sm">/month</span>
+                    </div>
+                    <button onclick="showToast('Pro Plan Selected!', 'Redirecting to checkout...')" class="w-full py-3 rounded-xl bg-white text-blue-600 font-semibold hover:bg-blue-50 transition-colors mb-8">
+                        Start 7-Day Free Trial
+                    </button>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-sm"><i data-lucide="check" class="w-4 h-4 text-blue-200 flex-shrink-0"></i>Unlimited interviews</li>
+                        <li class="flex items-center gap-3 text-sm"><i data-lucide="check" class="w-4 h-4 text-blue-200 flex-shrink-0"></i>Advanced AI feedback</li>
+                        <li class="flex items-center gap-3 text-sm"><i data-lucide="check" class="w-4 h-4 text-blue-200 flex-shrink-0"></i>All question types</li>
+                        <li class="flex items-center gap-3 text-sm"><i data-lucide="check" class="w-4 h-4 text-blue-200 flex-shrink-0"></i>Performance analytics</li>
+                        <li class="flex items-center gap-3 text-sm"><i data-lucide="check" class="w-4 h-4 text-blue-200 flex-shrink-0"></i>Voice mode</li>
+                        <li class="flex items-center gap-3 text-sm"><i data-lucide="check" class="w-4 h-4 text-blue-200 flex-shrink-0"></i>Company-specific prep</li>
+                    </ul>
+                </div>
+
+                <!-- Enterprise -->
+                <div class="bg-white rounded-2xl p-8 border border-slate-200 hover:shadow-lg transition-all">
+                    <h3 class="text-lg font-semibold mb-2">Enterprise</h3>
+                    <p class="text-slate-500 text-sm mb-6">For teams & universities</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold price-monthly">$49</span>
+                        <span class="text-4xl font-bold price-yearly hidden">$34</span>
+                        <span class="text-slate-500 text-sm">/month per seat</span>
+                    </div>
+                    <button onclick="showToast('Request Sent!', 'Our team will contact you within 24 hours.')" class="w-full py-3 rounded-xl border border-slate-200 font-medium text-slate-700 hover:bg-slate-50 transition-colors mb-8">
+                        Contact Sales
+                    </button>
+                    <ul class="space-y-3">
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i>Everything in Pro</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i>Video mode</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i>Team dashboard</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i>Custom question banks</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i>SSO & integrations</li>
+                        <li class="flex items-center gap-3 text-sm text-slate-600"><i data-lucide="check" class="w-4 h-4 text-green-500 flex-shrink-0"></i>Dedicated support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-hidden">
+                <span class="inline-block text-xs font-bold text-blue-600 uppercase tracking-widest mb-4">FAQ</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-4">Frequently asked <span class="font-serif italic">questions</span></h2>
+            </div>
+
+            <div class="space-y-3 scroll-hidden" id="faq-container">
+                <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-sm pr-4">How realistic are the AI interviews?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 flex-shrink-0 faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="px-6 pb-6 text-slate-500 text-sm leading-relaxed">Our AI interviews are designed to closely replicate real interview experiences. The AI adapts follow-up questions based on your answers, evaluates your responses using the same criteria real interviewers use, and provides feedback that mirrors what hiring managers look for. Many users report that our mock interviews feel very similar to their actual interviews.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-sm pr-4">Can I practice for a specific company?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 flex-shrink-0 faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="px-6 pb-6 text-slate-500 text-sm leading-relaxed">Yes! Our Pro and Enterprise plans include company-specific question banks and interview formats for 50+ top companies including Google, Amazon, Meta, Microsoft, Apple, and many more. We continuously update our question database based on the latest interview trends reported by real candidates.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-sm pr-4">What types of interviews can I practice?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 flex-shrink-0 faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="px-6 pb-6 text-slate-500 text-sm leading-relaxed">We cover behavioral, technical, case study, system design, product sense, HR/culture fit, and domain-specific interviews for roles like Software Engineer, Product Manager, Data Scientist, Designer, Consultant, and more. You can mix and match question types to match your target interview format.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-sm pr-4">Is my data secure and private?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 flex-shrink-0 faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="px-6 pb-6 text-slate-500 text-sm leading-relaxed">Absolutely. We use enterprise-grade encryption (AES-256) for all data at rest and in transit. Your interview responses and personal information are never shared with third parties. We are SOC 2 Type II compliant and GDPR compliant. You can delete all your data at any time from your account settings.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-slate-100 overflow-hidden">
+                    <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-sm pr-4">Can I cancel my subscription anytime?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 flex-shrink-0 faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <p class="px-6 pb-6 text-slate-500 text-sm leading-relaxed">Yes, you can cancel your subscription at any time from your account settings. There are no cancellation fees or penalties. If you cancel, you'll continue to have access until the end of your current billing period. We also offer a 7-day free trial for the Pro plan so you can try before committing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="py-24 bg-blue-600 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/50 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/30 rounded-full blur-3xl"></div>
+        </div>
+        <div class="relative max-w-4xl mx-auto px-6 text-center scroll-hidden">
+            <h2 class="text-3xl md:text-5xl font-semibold text-white tracking-tight mb-6">Ready to ace your <span class="font-serif italic">next interview?</span></h2>
+            <p class="text-blue-100 text-lg leading-relaxed mb-10 max-w-2xl mx-auto">Join 50,000+ professionals who prepared smarter, not harder. Your dream job is one great interview away.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="showToast('Let\'s Go!', 'Setting up your first mock interview...')" class="group inline-flex items-center justify-center gap-2 bg-white text-blue-600 font-semibold px-8 py-4 rounded-2xl hover:bg-blue-50 transition-all shadow-xl hover:-translate-y-0.5">
+                    Start Free Interview
+                    <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                </button>
+                <button onclick="showToast('Plans Loading...', 'Redirecting to pricing...')" class="inline-flex items-center justify-center gap-2 bg-blue-700 text-white font-semibold px-8 py-4 rounded-2xl hover:bg-blue-800 transition-all border border-blue-500">
+                    View Pricing
+                </button>
+            </div>
+            <p class="text-blue-200 text-sm mt-6">No credit card required · Free forever plan available · Cancel anytime</p>
+            
+        </div>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            inter: ['Inter', 'sans-serif'],
+                        },
+                        colors: {
+                            brand: {
+                                50: '#faf5ff',
+                                100: '#f3e8ff',
+                                200: '#e9d5ff',
+                                300: '#d8b4fe',
+                                400: '#c084fc',
+                                500: '#a855f7',
+                                600: '#9333ea',
+                                700: '#7e22ce',
+                                800: '#6b21a8',
+                                900: '#581c87',
+                                950: '#2e1065',
+                            }
+                        }
+                    }
+                }
+            }
+        </script>
+        <style>
+            body { font-family: 'Inter', sans-serif; }
+    
+            /* Gradient animated border */
+            .glow-border {
+                position: relative;
+            }
+            .glow-border::before {
+                content: '';
+                position: absolute;
+                top: 0; left: 0; right: 0;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, #a855f7, #6366f1, #a855f7, transparent);
+                background-size: 200% 100%;
+                animation: shimmer 3s linear infinite;
+            }
+            @keyframes shimmer {
+                0% { background-position: -200% 0; }
+                100% { background-position: 200% 0; }
+            }
+    
+            /* Floating orbs */
+            .orb {
+                position: absolute;
+                border-radius: 50%;
+                filter: blur(80px);
+                opacity: 0.15;
+                pointer-events: none;
+            }
+            .orb-1 {
+                width: 300px; height: 300px;
+                background: #a855f7;
+                bottom: -100px; left: -50px;
+                animation: float1 6s ease-in-out infinite;
+            }
+            .orb-2 {
+                width: 250px; height: 250px;
+                background: #6366f1;
+                bottom: -80px; right: 10%;
+                animation: float2 8s ease-in-out infinite;
+            }
+            .orb-3 {
+                width: 200px; height: 200px;
+                background: #c084fc;
+                bottom: 50px; left: 40%;
+                animation: float1 7s ease-in-out infinite reverse;
+            }
+            @keyframes float1 {
+                0%, 100% { transform: translateY(0) translateX(0); }
+                50% { transform: translateY(-20px) translateX(10px); }
+            }
+            @keyframes float2 {
+                0%, 100% { transform: translateY(0) translateX(0); }
+                50% { transform: translateY(-15px) translateX(-15px); }
+            }
+    
+            /* Social icon hover */
+            .social-icon {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .social-icon:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 25px -5px rgba(168, 85, 247, 0.5);
+            }
+    
+            /* Link hover effect */
+            .footer-link {
+                position: relative;
+                transition: color 0.2s ease, padding-left 0.3s ease;
+            }
+            .footer-link::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                bottom: -2px;
+                width: 0;
+                height: 1px;
+                background: #c084fc;
+                transition: width 0.3s ease;
+            }
+            .footer-link:hover {
+                color: #e9d5ff;
+                padding-left: 4px;
+            }
+            .footer-link:hover::before {
+                width: 100%;
+            }
+    
+            /* Newsletter input focus */
+            .newsletter-input:focus {
+                box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.3), 0 0 20px rgba(168, 85, 247, 0.1);
+            }
+    
+            /* Subscribe button pulse */
+            .btn-subscribe {
+                position: relative;
+                overflow: hidden;
+            }
+            .btn-subscribe::after {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+                transform: translateX(-100%);
+                transition: transform 0.5s ease;
+            }
+            .btn-subscribe:hover::after {
+                transform: translateX(100%);
+            }
+    
+            /* Stats counter */
+            .stat-item {
+                transition: transform 0.2s ease;
+            }
+            .stat-item:hover {
+                transform: scale(1.05);
+            }
+    
+            /* Toast notification */
+            .toast {
+                transform: translateY(20px);
+                opacity: 0;
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .toast.show {
+                transform: translateY(0);
+                opacity: 1;
+            }
+    
+            /* Scroll to top button */
+            .scroll-top {
+                transition: all 0.3s ease;
+            }
+            .scroll-top:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 30px -5px rgba(168, 85, 247, 0.6);
+            }
+        </style>
+    </head>
+    <body class="bg-slate-950 min-h-screen flex flex-col justify-end">
+    
+        <!-- Spacer to push footer down -->
+        <div class="flex-1 flex items-center justify-center">
+            <p class="text-slate-500 text-sm">↓ Scroll down or just admire the footer ↓</p>
+        </div>
+    
+        <!-- FOOTER START -->
+        <footer class="relative overflow-hidden">
+    
+            <!-- Floating Orbs -->
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+    
+            <!-- Glowing Top Border -->
+            <div class="glow-border"></div>
+    
+            <!-- Main Footer -->
+            <div class="relative bg-gradient-to-b from-brand-950/80 via-slate-950 to-slate-950">
+    
+                <!-- Stats Bar -->
+                <div class="border-b border-white/5">
+                    <div class="max-w-7xl mx-auto px-6 py-8">
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+                            <div class="stat-item text-center cursor-default">
+                                <div class="text-2xl md:text-3xl font-bold text-white tracking-tight">50K+</div>
+                                <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Active Jobs</div>
+                            </div>
+                            <div class="stat-item text-center cursor-default">
+                                <div class="text-2xl md:text-3xl font-bold text-white tracking-tight">2M+</div>
+                                <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Job Seekers</div>
+                            </div>
+                            <div class="stat-item text-center cursor-default">
+                                <div class="text-2xl md:text-3xl font-bold text-white tracking-tight">8K+</div>
+                                <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Companies</div>
+                            </div>
+                            <div class="stat-item text-center cursor-default">
+                                <div class="text-2xl md:text-3xl font-bold text-white tracking-tight">95%</div>
+                                <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider">Satisfaction</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Content Grid -->
+                <div class="max-w-7xl mx-auto px-6 pt-12 pb-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+    
+                        <!-- Brand Column -->
+                        <div class="lg:col-span-4">
+                            <!-- Logo -->
+                            <a href="#" class="flex items-center gap-3 group mb-5">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-lg shadow-brand-500/20 group-hover:shadow-brand-500/40 transition-shadow duration-300">
+                                    <i data-lucide="diamond" class="w-5 h-5 text-white"></i>
+                                </div>
+                                <span class="text-xl font-bold text-white tracking-tight">Hiring<span class="text-brand-400">Mine</span></span>
+                            </a>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6 max-w-xs">
+                                Connecting top talent with leading companies. Your next career move starts here.
+                            </p>
+    
+                            <!-- Social Icons -->
+                            <div class="flex items-center gap-3">
+                                <a href="#" class="social-icon w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-600 hover:border-brand-500">
+                                    <svg class="w-4 h-4 text-slate-400 hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557a9.83 9.83 0 01-2.828.775 4.932 4.932 0 002.165-2.724 9.864 9.864 0 01-3.127 1.195 4.916 4.916 0 00-8.384 4.482A13.944 13.944 0 011.671 3.149a4.916 4.916 0 001.523 6.574 4.897 4.897 0 01-2.229-.616v.062a4.918 4.918 0 003.946 4.827 4.996 4.996 0 01-2.224.085 4.919 4.919 0 004.6 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.945 13.945 0 007.548 2.212c9.057 0 14.009-7.503 14.009-14.01 0-.213-.005-.425-.014-.636A10.012 10.012 0 0024 4.557z"/></svg>
+                                </a>
+                                <a href="#" class="social-icon w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-600 hover:border-brand-500">
+                                    <svg class="w-4 h-4 text-slate-400 hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                                </a>
+                                <a href="#" class="social-icon w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-600 hover:border-brand-500">
+                                    <svg class="w-4 h-4 text-slate-400 hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                                </a>
+                                <a href="#" class="social-icon w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-600 hover:border-brand-500">
+                                    <svg class="w-4 h-4 text-slate-400 hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641 0 12.017 0z"/></svg>
+                                </a>
+                                <a href="#" class="social-icon w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:bg-brand-600 hover:border-brand-500">
+                                    <svg class="w-4 h-4 text-slate-400 hover:text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+    
+                        <!-- For Job Seekers -->
+                        <div class="lg:col-span-2">
+                            <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-5">For Seekers</h4>
+                            <ul class="space-y-3">
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">Browse Jobs</a></li>
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">Remote Jobs</a></li>
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">Internships</a></li>
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">Salary Guide</a></li>
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">Career Advice</a></li>
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">Resume Builder</a></li>
+                            </ul>
+                        </div>
+    
+                        <!-- For Employers -->
+                        <div class="lg:col-span-2">
+                            <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-5">For Employers</h4>
+                            <ul class="space-y-3">
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">Post a Job</a></li>
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">Talent Search</a></li>
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">Pricing Plans</a></li>
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">Hiring Solutions</a></li>
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">Employer Hub</a></li>
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">API Access</a></li>
+                            </ul>
+                        </div>
+    
+                        <!-- Company -->
+                        <div class="lg:col-span-2">
+                            <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-5">Company</h4>
+                            <ul class="space-y-3">
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">About Us</a></li>
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">Blog</a></li>
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">Press</a></li>
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">Careers</a></li>
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">Contact</a></li>
+                                <li><a href="#" class="footer-link text-slate-400 text-sm inline-block">Partners</a></li>
+                            </ul>
+                        </div>
+    
+                        <!-- Newsletter -->
+                        <div class="lg:col-span-2">
+                            <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-5">Stay Updated</h4>
+                            <p class="text-slate-400 text-sm mb-4">Get weekly job alerts & career tips.</p>
+                            <form id="newsletterForm" class="space-y-3">
+                                <input
+                                    type="email"
+                                    id="emailInput"
+                                    placeholder="your@email.com"
+                                    required
+                                    class="newsletter-input w-full px-4 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm text-white placeholder-slate-500 outline-none focus:border-brand-500 transition-all duration-300"
+                                >
+                                <button
+                                    type="submit"
+                                    class="btn-subscribe w-full px-4 py-2.5 bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-400 text-white text-sm font-medium rounded-xl transition-all duration-300 flex items-center justify-center gap-2"
+                                >
+                                    Subscribe
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Bottom Bar -->
+                <div class="border-t border-white/5">
+                    <div class="max-w-7xl mx-auto px-6 py-6">
+                        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                            <!-- Copyright -->
+                            <p class="text-slate-500 text-xs">
+                                © 2025 HiringMine. All rights reserved. Crafted with
+                                <span class="text-brand-400">♥</span> for job seekers everywhere.
+                            </p>
+    
+                            <!-- Legal Links -->
+                            <div class="flex items-center gap-6">
+                                <a href="#" class="text-slate-500 hover:text-slate-300 text-xs transition-colors duration-200">Privacy Policy</a>
+                                <a href="#" class="text-slate-500 hover:text-slate-300 text-xs transition-colors duration-200">Terms of Service</a>
+                                <a href="#" class="text-slate-500 hover:text-slate-300 text-xs transition-colors duration-200">Cookie Settings</a>
+                                <a href="#" class="text-slate-500 hover:text-slate-300 text-xs transition-colors duration-200">Sitemap</a>
+                            </div>
+    
+                            <!-- Scroll to Top -->
+                            <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="scroll-top w-9 h-9 rounded-xl bg-brand-600/20 border border-brand-500/30 flex items-center justify-center hover:bg-brand-600 text-brand-400 hover:text-white">
+                                <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    
+        <!-- Toast Notification -->
+        <div id="toast" class="toast fixed bottom-6 right-6 z-50 bg-brand-600 text-white px-5 py-3 rounded-xl shadow-2xl shadow-brand-500/30 flex items-center gap-3 pointer-events-none">
+            <i data-lucide="check-circle" class="w-5 h-5 text-brand-200"></i>
+            <span class="text-sm font-medium" id="toastMsg">Subscribed successfully!</span>
+        </div>
+    
+        <script>
+            // Initialize Lucide icons
+            lucide.createIcons();
+    
+            // Newsletter form
+            const form = document.getElementById('newsletterForm');
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            const emailInput = document.getElementById('emailInput');
+    
+            function showToast(message, isSuccess = true) {
+                toastMsg.textContent = message;
+                toast.className = `toast fixed bottom-6 right-6 z-50 ${isSuccess ? 'bg-brand-600' : 'bg-red-500'} text-white px-5 py-3 rounded-xl shadow-2xl ${isSuccess ? 'shadow-brand-500/30' : 'shadow-red-500/30'} flex items-center gap-3 pointer-events-none`;
+                // Trigger show
+                requestAnimationFrame(() => {
+                    toast.classList.add('show');
+                });
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+    
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = emailInput.value.trim();
+                if (email) {
+                    showToast(`Subscribed with ${email}!`, true);
+                    emailInput.value = '';
+                }
+            });
+        </script>
+    </section>
+    
+
+
+
+    <!-- DEMO MODAL -->
+    <div id="demo-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-6">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="document.getElementById('demo-modal').classList.add('hidden')"></div>
+        <div class="relative bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl animate-slide-up">
+            <button onclick="document.getElementById('demo-modal').classList.add('hidden')" class="absolute top-4 right-4 p-2 hover:bg-slate-100 rounded-lg transition-colors">
+                <i data-lucide="x" class="w-5 h-5 text-slate-400"></i>
+            </button>
+            <div class="text-center">
+                <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="play" class="w-8 h-8 text-blue-600 ml-1"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Watch Demo</h3>
+                <p class="text-slate-500 text-sm mb-6">See how InterviewAI works in a 2-minute walkthrough.</p>
+                <div class="bg-slate-100 rounded-2xl aspect-video flex items-center justify-center mb-6">
+                    <div class="text-center">
+                        <i data-lucide="video" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+                        <p class="text-slate-400 text-sm">Demo video placeholder</p>
+                    </div>
+                </div>
+                <button onclick="showToast('Demo Access!', 'Opening full demo experience...');document.getElementById('demo-modal').classList.add('hidden')" class="w-full py-3 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition-colors">
+                    Try Live Demo Instead
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Toast
+        let toastTimeout;
+        function showToast(title, msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => hideToast(), 4000);
+        }
+        function hideToast() {
+            document.getElementById('toast').classList.remove('show');
+        }
+
+        // FAQ
+        function toggleFaq(btn) {
+            const item = btn.closest('.faq-item');
+            const content = item.querySelector('.faq-content');
+            const icon = item.querySelector('.faq-icon');
+            const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+            // Close all
+            document.querySelectorAll('.faq-content').forEach(c => c.style.maxHeight = '0px');
+            document.querySelectorAll('.faq-icon').forEach(i => i.style.transform = 'rotate(0deg)');
+
+            if (!isOpen) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Pricing toggle
+        let isYearly = false;
+        function togglePricing() {
+            isYearly = !isYearly;
+            const dot = document.getElementById('toggle-dot');
+            const monthlyLabel = document.getElementById('monthly-label');
+            const yearlyLabel = document.getElementById('yearly-label');
+
+            if (isYearly) {
+                dot.style.transform = 'translateX(28px)';
+                monthlyLabel.classList.remove('text-slate-700');
+                monthlyLabel.classList.add('text-slate-400');
+                yearlyLabel.classList.remove('text-slate-400');
+                yearlyLabel.classList.add('text-slate-700');
+            } else {
+                dot.style.transform = 'translateX(0)';
+                monthlyLabel.classList.add('text-slate-700');
+                monthlyLabel.classList.remove('text-slate-400');
+                yearlyLabel.classList.add('text-slate-400');
+                yearlyLabel.classList.remove('text-slate-700');
+            }
+
+            document.querySelectorAll('.price-monthly').forEach(el => el.classList.toggle('hidden', isYearly));
+            document.querySelectorAll('.price-yearly').forEach(el => el.classList.toggle('hidden', !isYearly));
+        }
+
+        // Mic toggle
+        let micActive = false;
+        function toggleMic() {
+            micActive = !micActive;
+            const btn = document.getElementById('mic-btn');
+            if (micActive) {
+                btn.style.color = '#ef4444';
+                showToast('Microphone On', 'Listening... Speak your answer.');
+            } else {
+                btn.style.color = '';
+                showToast('Microphone Off', 'Microphone disabled.');
+            }
+        }
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('scroll-visible');
+
+                    // Count up animation for stats
+                    const counters = entry.target.querySelectorAll('[data-count]');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.dataset.count);
+                        let current = 0;
+                        const increment = target / 60;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(timer);
+                            }
+                            counter.textContent = Math.floor(current).toLocaleString();
+                        }, 20);
+                    });
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.scroll-hidden').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
+          
+    <script>
+        // Theme Toggle
+        const html = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const themeToggleMobile = document.getElementById('themeToggleMobile');
+
+        // Check saved theme or default to dark
+        const savedTheme = localStorage.getItem('hm-theme');
+        if (savedTheme === 'light') {
+            html.classList.remove('dark');
+            html.classList.add('light');
+        }
+
+        function toggleTheme() {
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                localStorage.setItem('hm-theme', 'light');
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+                localStorage.setItem('hm-theme', 'dark');
+            }
+        }
+
+        themeToggle.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        let lastScrollY = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+
+            if (currentScrollY > 10) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            lastScrollY = currentScrollY;
+        });
+
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Nav link active state
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                // Activate all matching text links
+                const text = this.textContent.trim().replace('NEW', '').trim();
+                document.querySelectorAll('.nav-link').forEach(l => {
+                    const lText = l.textContent.trim().replace('NEW', '').trim();
+                    if (lText === text) l.classList.add('active');
+                });
+            });
+        });
+        
+    </script>
+    
+</body>
+</html>
